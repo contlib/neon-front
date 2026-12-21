@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Community Board</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <button class="brand" id="goHome" type="button">
+        <span class="brand-dot"></span>
+        <span>NeonBoard</span>
+      </button>
+      <button class="btn btn-primary" id="openWriteBtn" type="button">+ 글쓰기</button>
+    </div>
+  </header>
+
+  <main class="container main-wrap">
+    <!-- 1. 목록 뷰 -->
+    <section id="listView">
+      <div class="toolbar">
+        <div class="tabs" id="catTabs" role="tablist">
+          <button class="tab active" data-cat="">전체</button>
+          <button class="tab" data-cat="notice">공지</button>
+          <button class="tab" data-cat="free">자유</button>
+          <button class="tab" data-cat="qna">질문</button>
+          <button class="tab" data-cat="data">자료</button>
+        </div>
+        <div class="search-group">
+          <select id="sortSelect" aria-label="정렬">
+            <option value="latest">최신순</option>
+            <option value="views">조회순</option>
+          </select>
+          <input id="searchInput" type="search" placeholder="제목·내용 검색">
+          <button class="btn btn-ghost" id="searchBtn" type="button">검색</button>
+        </div>
+      </div>
+
+      <div class="card table-card">
+        <div id="listLoading" class="state-box hidden">
+          <div class="skeleton"></div>
+          <div class="skeleton short"></div>
+          <p class="muted">첫 접속 시 무료 DB가 깨어나는 데 몇 초 걸릴 수 있습니다.</p>
+        </div>
+        <table class="board-table" id="boardTable">
+          <thead>
+            <tr>
+              <th class="col-cat">구분</th>
+              <th>제목</th>
+              <th class="col-author">작성자</th>
+              <th class="col-date">작성일</th>
+              <th class="col-views">조회</th>
+            </tr>
+          </thead>
+          <tbody id="postRows"></tbody>
+        </table>
+        <div id="emptyState" class="state-box hidden">
+          <p class="empty-title">조건에 맞는 게시글이 없습니다</p>
+          <p class="muted">첫 번째 글을 작성하거나 검색어를 지워 보세요.</p>
+        </div>
+      </div>
+
+      <nav class="pagination" id="pagination"></nav>
+    </section>
+
+    <!-- 2. 상세 뷰 -->
+    <section id="detailView" class="hidden">
+      <div class="card detail-card">
+        <div class="detail-head">
+          <span class="badge" id="dCat"></span>
+          <h1 id="dTitle"></h1>
+          <div class="detail-meta" id="dMeta"></div>
+        </div>
+        <div class="detail-body" id="dContent"></div>
+        <div class="img-grid" id="dImages"></div>
+        <div class="detail-actions">
+          <button class="btn btn-ghost" id="backToListBtn" type="button">← 목록</button>
+          <div class="action-right">
+            <button class="btn btn-ghost" id="editPostBtn" type="button">수정</button>
+            <button class="btn btn-danger" id="deletePostBtn" type="button">삭제</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card comments-card">
+        <h2 class="sub-h">댓글 <span id="commentCount">0</span></h2>
+        <div id="commentList"></div>
+        <form class="comment-form" id="commentForm">
+          <input id="cAuthor" placeholder="작성자" value="방문자" required>
+          <input id="cContent" placeholder="댓글을 입력하세요" required>
+          <button class="btn btn-primary" type="submit">등록</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 3. 글쓰기 / 수정 뷰 -->
+    <section id="formView" class="hidden">
+      <div class="card form-card">
+        <h1 class="sub-h" id="formHeading">새 글 작성</h1>
+        <form id="postForm">
+          <div class="form-row">
+            <select id="fCategory">
+              <option value="free">자유</option>
+              <option value="notice">공지</option>
+              <option value="qna">질문</option>
+              <option value="data">자료</option>
+            </select>
+            <input id="fAuthor" placeholder="작성자" required>
+            <label class="pin-check"><input type="checkbox" id="fPinned"> 상단 고정</label>
+          </div>
+          <input id="fTitle" class="full" placeholder="제목을 입력하세요" required>
+          <textarea id="fContent" class="full" rows="9" placeholder="내용을 입력하세요" required></textarea>
+
+          <div class="dropzone" id="dropzone">
+            <input id="fImages" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+            <p><strong>이미지를 끌어다 놓거나 클릭해 선택</strong></p>
+            <p class="muted">JPEG/PNG/WebP · 최대 5MB · 자동 WebP 압축</p>
+          </div>
+          <div class="thumb-list" id="existingThumbs"></div>
+          <div class="thumb-list" id="newThumbs"></div>
+          <p class="muted" id="uploadStatus"></p>
+
+          <div class="detail-actions">
+            <button class="btn btn-ghost" id="cancelFormBtn" type="button">취소</button>
+            <button class="btn btn-primary" id="submitPostBtn" type="submit">저장하기</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox hidden" id="lightbox">
+    <img id="lightboxImg" alt="확대 이미지">
+  </div>
+  <div class="toast hidden" id="toast"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
