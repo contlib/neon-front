@@ -1,5 +1,6 @@
 // ★ Step 6에서 배포한 본인 Neon Functions 주소로 교체하세요 (끝에 슬래시 없음!)
-const API_BASE = 'https://br-patient-sun-bi8imtcd-boardapi.compute.c-5.ap-southeast-1.aws.neon.tech';
+// const API_BASE = 'https://br-patient-sun-bi8imtcd-boardapi.compute.c-5.ap-southeast-1.aws.neon.tech';
+const API_BASE = 'https://neonsvc.kakaolab.shop';
 
 const CAT_LABEL = { notice: '공지', free: '자유', qna: '질문', data: '자료' };
 const state = { category: '', q: '', sort: 'latest', page: 1, currentPost: null, editingId: null, newFiles: [], removeKeys: [] };
